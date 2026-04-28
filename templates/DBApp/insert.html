@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+   <label for="">
+      employee no
+      <input type="text" name="eno">
+   </label><br><br>
+   <label for="">
+      employee name
+      <input type="text" name="ename">
+   </label><br><br>
+   <label for="">
+      employee salary
+      <input type="text" name="esal">
+   </label><br><br>
+   <label for="">
+      profile picture
+      <input type="file" name="epic">
+   </label><br><br>
+   <label for="">
+      selfie video
+      <input type="file" name="evideo">
+   </label><br><br>
+   <label for="">
+      Department
+      <select name="edept" id="">
+         {% for dept in departments %}
+         <option value="{{dept.deptno}}">{{dept.deptname}}</option>
+         {% endfor %}
+      </select>
+   </label><br><br>
+   <input type="submit" value="insert">
+</form>
+<p>{{employee.empnumber}}&nbsp;&nbsp;{{employee.empname}}</p>
+{% endblock %}

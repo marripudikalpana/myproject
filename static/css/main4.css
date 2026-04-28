@@ -1,0 +1,18 @@
+
+
+*{
+     margin: 0px;
+     padding: opx;
+ }
+header{
+    height:12vh;
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+main{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}

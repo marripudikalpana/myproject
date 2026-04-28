@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block main %}
+        <div>
+        <form action="" method="post" id="myform">
+            {% csrf_token %}
+        <label for="">
+            value 1
+            <input type="text" id="t1" name="t1">
+        </label><br><br>
+        <label for="">
+            value 2
+            <input type="text" id="t2" name="t2">
+        </label><br><br>
+        <input type="submit" value="Add" name="add">
+        <input type="submit" value="sub" name="sub">
+        <input type="submit" value="multi" name="multi">
+        <input type="submit" value="div" name="div">
+    </form>
+    {% if action == 'Addition' %}
+    <h2 style="color:green;">{{action}}&nbsp;&nbsp;&nbsp;{{result}}</h2>
+    {% elif action == 'Subtraction' %}
+    <h2 style="color:red;">{{action}}&nbsp;&nbsp;&nbsp;{{result}}</h2>
+    {% elif action == 'Multiplication' %}
+    <h2 style="color:yellow;">{{action}}&nbsp;&nbsp;&nbsp;{{result}}</h2>
+    {% else %}
+    <h2 style="color:blue">{{action}}&nbsp;&nbsp;&nbsp;{{result}}</h2>
+    {% endif %}     
+    </div>
+{% endblock %}    
+    

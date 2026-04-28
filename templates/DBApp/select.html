@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block newcss %}
+    <link rel="stylesheet" href="{% static 'css/select.css'%}">
+
+{% endblock%}
+{% block main %}
+<div>
+    <a href="{% url 'inserturl' %}"><img src="{% static 'image/insert.png' %}" alt=""></a>
+</div>
+<table border="1px" cellspacing="0px">
+    <tr><th>Employee No</th><th>Employee Name</th><th>salary</th><th>Department</th><th>profile pic</th></tr>
+    {% for rec in employees %}
+    <tr><td>{{rec.empnumber}}</td><td><a href="{% url 'updateurl' rec.empnumber%}">{{rec.empname}}</a></td><td>{{rec.salary}}</td>
+        <td>
+            {% if rec.dept %}
+                {{rec.dept.deptname}}
+            {% endif %}
+
+        </td>
+        <td>
+            {% if rec.profile_pic %}
+                <img src="{{rec.profile_pic.url}}" alt="">
+                {% endif %} 
+    
+        </td><td><a href="{% url 'deleteurl' rec.empnumber%}"><img src="{% static 'image/delete.png' %}" alt=""></a></td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

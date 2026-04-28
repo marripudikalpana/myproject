@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+    
+    <head>
+        <link rel="stylesheet" href="{% static 'css/main4.css' %}">
+        {% block newcss %}
+
+        {% endblock %}
+    </head>
+    <body>
+
+        <header>
+           <h1> Vcube Applications </h1>  
+        </header>
+        <main>
+            {% block main %}
+
+            {% endblock %}
+        </main>
+        <script src="{% static 'js/validation.js' %}"></script>
+    </body>
+</html>

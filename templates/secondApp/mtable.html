@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block main %}
+<div>
+    <form action="" method="post">
+        {% csrf_token %}
+    <label for="">
+        <input type="text" name="t1">
+    </label>
+        <input type="submit" value="Generate">
+    </form>
+    {% for s in output %}
+        <p>{{s}}</p>
+    {% endfor %}
+
+</div>
+{% endblock %}
